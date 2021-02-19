@@ -1,4 +1,4 @@
 ***
-Welcome to the SnowJaws wiki!
+# Welcome to the SnowJaws wiki!
 ***
 
