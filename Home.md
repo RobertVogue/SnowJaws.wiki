@@ -1,5 +1,5 @@
 ***
-# Welcome to the SnowJaws wiki!
+# Welcome to SnowJaws!
 ***
 
 ## [Feature List](./feature-list)
