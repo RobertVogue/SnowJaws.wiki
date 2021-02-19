@@ -1,0 +1,1 @@
+Discusses details about the application, the technologies used, and the team
