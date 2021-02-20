@@ -1,5 +1,5 @@
 # Database Schema
-![](https://i.postimg.cc/mkTPxr8D/snowschemfinal.png)
+![](https://i.postimg.cc/c44vXrvk/snowschemfinal.png)
 
 ## Users
 
