@@ -5,91 +5,106 @@
 | Attribute Name | Attribute Type | Constraints
 |---|---|---|
 | id | integer | Primary Key, Not Null |
-| user_name | varchar | Not Null, Unique, 20 chars or less |
-| display_name | varchar | Not Null, 30 chars or less |
+| username | varchar | Not Null, Unique, 20 chars or less |
+| displayname | varchar | Not Null, 30 chars or less |
 | email | varchar | Not Null, Unique, 50 chars or less |
 | hashed_password | string.binary | Not Null |
 | createdAt | datetime | Not Null |
 | updatedAt | datetime | Not Null |
 
 ### Model Associations:
-* Unique index on `[user_name, display_name, email]`
-* Sequelize `hasMany` `Passport` association.
+* Unique index on `[username, email]`
+* Sequelize `hasMany` `Bookings` association.
+* Sequelize `hasMany` `Spots` association.
+* Sequelize `hasMany` `Reviews` association.
+* Sequelize `belongsTo` `Admins` association.
 
 ***
 
-## Passports
+## Admins
 
 | Attribute Name | Attribute Type | Constraints
 |---|---|---|
 | id | integer | Primary Key, Not Null |
-| name | varchar | not null, 30 chars or less |
-| user_id | integer | Foreign Key, Not Null |
-| passport_status | string | Not Null |
+| userid | integer | Foreign Key, Not Null |
+| spotid | integer | Foreign Key, Not Null |
+| fiveRating | integer | Not Null |
 | createdAt | datetime | Not Null |
 | updatedAt | datetime | Not Null |
 
 ### Model Associations:
-* `user_id` references `Users` table.
-* Sequelize `hasMany` Stamps association
-* Sequelize `belongsTo` Users association
+* `userid` references `Users` table.
+* Sequelize `hasMany` `Spots` association
+* Sequelize `belongsTo` `Users` association
 
 ***
 
-## Stamps
+## Spots
 
 | Attribute Name | Attribute Type | Constraints
 |---|---|---|
 | id | integer | Primary Key, Not Null |
-| passport_id | integer | Foreign Key, Not Null |
-| countries_id | integer | Foreign Key, Not Null |
-| tags_id | integer | Foreign Key, Not Null |
-| name | varchar | Not Null, 30 chars or less |
-| detailed_location | string | Not Null |
-| dates | datetime | Not Null |
-| price | string | Not Null |
-| review | text | Not Null |
-| rating | integer | Not Null |
+| head | varchar | Not Null, 60 chars or less |
+| body | text | Not Null |
+| units | integer | Not Null |
+| URL | text | Not Null |
+| tracker | point | Not Null |
+| firstAddress | varchar | Not Null, 80 chars or less |
+| secondAddress | varchar | Not Null, 80 chars or less |
+| city | varchar | Not Null, 20 chars or less |
+| state | varchar | Not Null, 20 chars or less |
+| country | varchar | Not Null, 30 chars or less |
+| zip | integer | Not Null |
+| dailyCost | numeric | Not Null |
+| type | integer | Not Null |
+| altSite | text | Not Null |
 | createdAt | datetime | Not Null |
 | updatedAt | datetime | Not Null |
 
 ### Model Associations:
-* `passport_id` references `Passports` table.
-* `countries_id` references `Countries` table.
-* `tags_id` references `Stamps_Tags` table.
-* Sequelize `belongsTo` `Passports` association.
-* Sequelize `belongsTo` `Countries` association. 
-* Sequelize `belongsTo` `Stamps_Tags` association.  
+* Sequelize `hasMany` `Reviews` association.
+* Sequelize `belongsTo` `Users` association. 
+* Sequelize `hasMany` `Bookings` association.  
 
 ***
 
-## Countries
+## Bookings
 
 | Attribute Name | Attribute Type | Constraints
 |---|---|---|
 | id | integer | Primary Key, Not Null |
-| name | string | Not Null, Unique |
+| userid | integer | Foreign Key, Not Null |
+| spotid | integer | Foreign Key, Not Null |
+| startDate | date | Not Null |
+| endDate | date | Not Null |
+| tenRating | integer | Not Null |
+| cost | numeric | Not Null |
 | createdAt | datetime | Not Null |
 | updatedAt | datetime | Not Null |
 
 ### Model Associations:
-* Sequelize `hasMany` `Stamps` association.
+* Sequelize `hasMany` `Users` association.
+* Sequelize `hasMany` `Spots` association.
 
 ***
 
-## Stamp Tags
+## Reviews
 
 | Attribute Name | Attribute Type | Constraints
 |---|---|---|
 | id | integer | Primary Key, Not Null |
-| name | varchar | Not Null |
+| userid | integer | Foreign Key, Not Null |
+| spotid | integer | Foreign Key, Not Null |
+| header | varchar | Not Null, 60 chars or less |
+| body | text | Not Null |
+| threeRating | integer | Not Null |
+| publicVote | integer | Not Null |
 | createdAt | datetime | Not Null |
 | updatedAt | datetime | Not Null |
 
 ### Model Associations:
-* Sequelize `hasMany` `Stamps` association.
+* Sequelize `belongsTo` `Users` association.
+* Sequelize `belongsTo` `Spots` association.
 
 
 ***
-
-## Diagram Visual
