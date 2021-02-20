@@ -1,5 +1,4 @@
 # Database Schema
-![](https://i.postimg.cc/c44vXrvk/snowschemfinal.png)
 
 ## Users
 
@@ -107,5 +106,7 @@
 * Sequelize `belongsTo` `Users` association.
 * Sequelize `belongsTo` `Spots` association.
 
-
 ***
+
+## Visual Aid
+![](https://i.postimg.cc/c44vXrvk/snowschemfinal.png)
