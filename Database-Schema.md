@@ -1,4 +1,5 @@
 # Database Schema
+![](https://ibb.co/M63nYPq)
 
 ## Users
 
