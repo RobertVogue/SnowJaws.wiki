@@ -110,3 +110,4 @@
 
 ## Visual Aid
 ![](https://i.postimg.cc/sgmwc0WB/snowschemfinal2.png)
+![](https://i.postimg.cc/sgmwc0WB/snowschemfinal2.png)
