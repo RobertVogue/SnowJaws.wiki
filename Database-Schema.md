@@ -83,8 +83,8 @@
 | updatedAt | datetime | Not Null |
 
 ### Model Associations:
-* Sequelize `hasMany` `Users` association.
-* Sequelize `hasMany` `Spots` association.
+* Sequelize `belongsTo` `Users` association.
+* Sequelize `belongsTo` `Spots` association.
 
 ***
 
